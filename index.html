@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GrowthLabs — Premium Growth Agency. Accelerating ambitious businesses through strategic digital growth.">
+<meta property="og:title" content="GrowthLabs — Premium Growth Agency">
+<meta property="og:description" content="Choose from our Ignite, Dominate or Conquer plans and start growing today.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<title>GrowthLabs — Premium Growth Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9a96e;--gold-light:#e8d5b0;--black:#080808;--off-black:#0f0f0f;
+  --charcoal:#1a1a1a;--text:#f0ece4;--muted:#8a8478;--border:rgba(201,169,110,0.15);
+  --font-serif:'Cormorant Garamond',serif;--font-sans:'Montserrat',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:var(--font-sans);font-weight:300;overflow-x:hidden}
+
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:2rem 4rem;background:linear-gradient(to bottom,rgba(8,8,8,0.95),transparent)}
+.nav-logo{font-family:var(--font-serif);font-size:1.4rem;font-weight:300;letter-spacing:6px;color:var(--gold);text-transform:uppercase;cursor:pointer}
+.nav-links{display:flex;gap:3rem;list-style:none}
+.nav-links a{font-size:0.65rem;letter-spacing:3px;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color 0.3s;cursor:pointer}
+.nav-links a:hover{color:var(--gold)}
+.page{display:none;min-height:100vh}.page.active{display:block}
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(201,169,110,0.06) 0%,transparent 70%)}
+.hero-line{position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--border),transparent);opacity:0.4}
+.hero-eyebrow{font-size:0.6rem;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:2.5rem;opacity:0;animation:fadeUp 1s ease 0.3s forwards}
+.hero-title{font-family:var(--font-serif);font-size:clamp(4rem,10vw,9rem);font-weight:300;line-height:1;letter-spacing:2px;opacity:0;animation:fadeUp 1s ease 0.5s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-divider{width:60px;height:1px;background:var(--gold);margin:2.5rem auto;opacity:0;animation:fadeUp 1s ease 0.7s forwards}
+.hero-sub{font-size:0.8rem;letter-spacing:2px;color:var(--muted);max-width:400px;line-height:2;opacity:0;animation:fadeUp 1s ease 0.9s forwards;text-transform:uppercase}
+.hero-cta{display:flex;gap:1.5rem;justify-content:center;margin-top:3rem;opacity:0;animation:fadeUp 1s ease 1.1s forwards;flex-wrap:wrap}
+section{padding:8rem 4rem}
+.section-label{font-size:0.6rem;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.1;margin-bottom:2rem}
+.section-title em{font-style:italic;color:var(--gold)}
+.about-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.stat-num{font-family:var(--font-serif);font-size:3.5rem;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-size:0.6rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:0.5rem}
+.about-text{font-size:0.85rem;line-height:2.2;color:var(--muted);max-width:480px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:5rem}
+.pricing-card{background:var(--off-black);padding:3.5rem 2.5rem;transition:background 0.4s;position:relative}
+.pricing-card:hover{background:var(--charcoal)}
+.pricing-card.featured{background:var(--charcoal)}
+.pricing-featured-badge{font-size:0.55rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:2rem;display:block}
+.pricing-tier{font-family:var(--font-serif);font-size:1.8rem;font-weight:300;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+.pricing-price{font-family:var(--font-serif);font-size:4rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:0.5rem}
+.pricing-price span{font-size:1rem;color:var(--muted);font-family:var(--font-sans)}
+.pricing-desc{font-size:0.75rem;color:var(--muted);line-height:2;margin:1.5rem 0 2.5rem;letter-spacing:0.5px}
+.pricing-features{list-style:none;margin-bottom:3rem}
+.pricing-features li{font-size:0.72rem;color:var(--muted);padding:0.75rem 0;border-bottom:1px solid var(--border);letter-spacing:1px;display:flex;align-items:center;gap:0.75rem}
+.pricing-features li::before{content:'';width:16px;height:1px;background:var(--gold);flex-shrink:0}
+.btn-gold{display:inline-block;font-family:var(--font-sans);font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;padding:1rem 2.5rem;background:var(--gold);color:var(--black);border:none;cursor:pointer;transition:all 0.3s;font-weight:500;text-align:center}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline-gold{display:inline-block;font-family:var(--font-sans);font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;padding:1rem 2.5rem;background:transparent;color:var(--gold);border:1px solid rgba(201,169,110,0.4);cursor:pointer;transition:all 0.3s;font-weight:400;text-align:center}
+.btn-outline-gold:hover{border-color:var(--gold);background:rgba(201,169,110,0.05)}
+.checkout-wrap{max-width:960px;margin:0 auto;padding:8rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.checkout-summary{position:sticky;top:8rem}
+.checkout-plan-badge{font-size:0.6rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.checkout-plan-name{font-family:var(--font-serif);font-size:3rem;font-weight:300;margin-bottom:0.5rem}
+.checkout-plan-price{font-family:var(--font-serif);font-size:4.5rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:1.5rem}
+.checkout-features{list-style:none;margin-bottom:1.5rem}
+.checkout-features li{font-size:0.72rem;color:var(--muted);padding:0.75rem 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;letter-spacing:0.5px}
+.checkout-features li::before{content:'';width:16px;height:1px;background:var(--gold);flex-shrink:0}
+.form-label{display:block;font-size:0.6rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;margin-top:1.5rem}
+.form-input{width:100%;background:var(--charcoal);border:1px solid var(--border);color:var(--text);padding:0.85rem 1rem;font-family:var(--font-sans);font-size:0.8rem;outline:none;transition:border-color 0.3s}
+.form-input:focus{border-color:var(--gold)}
+select.form-input{appearance:none;cursor:pointer}
+textarea.form-input{resize:vertical;min-height:80px}
+.currency-select-wrap{position:relative}
+.currency-select-wrap::after{content:'▾';position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--gold);pointer-events:none;font-size:0.8rem}
+.contact-wrap{max-width:700px;margin:0 auto;padding-top:8rem;text-align:center}
+.contact-info{margin-top:5rem;padding-top:4rem;border-top:1px solid var(--border);display:flex;justify-content:center;gap:5rem}
+.contact-info-item{text-align:center}
+.contact-info-label{font-size:0.55rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem}
+.contact-info-value{font-size:0.8rem;color:var(--muted)}
+footer{padding:3rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--font-serif);font-size:1rem;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.footer-copy{font-size:0.6rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+#checkout-success{display:none;text-align:center;padding:3rem;border:1px solid rgba(201,169,110,0.3);background:rgba(201,169,110,0.05)}
+#checkout-success h3{font-family:var(--font-serif);font-size:2rem;font-weight:300;color:var(--gold);margin-bottom:1rem}
+#checkout-success p{font-size:0.8rem;color:var(--muted);line-height:2}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  nav{padding:1.5rem}
+  .nav-links{gap:1.5rem}
+  section{padding:5rem 1.5rem}
+  .about-strip{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem}
+  .pricing-grid{grid-template-columns:1fr}
+  .checkout-wrap{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;gap:3rem}
+  .checkout-summary{position:static}
+  .contact-info{flex-direction:column;gap:2rem}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+
+
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">GrowthLabs</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('pricing')">Pricing</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <p class="hero-eyebrow">Premium Growth Agency</p>
+    <h1 class="hero-title">Growth<br><em>Explosion</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Accelerating ambitious businesses<br>through strategic digital growth</p>
+    <div class="hero-cta">
+      <button class="btn-gold" onclick="showPage('pricing')">View Packages</button>
+      <button class="btn-outline-gold" onclick="showPage('contact')">Get In Touch</button>
+    </div>
+  </section>
+
+  <div class="about-strip">
+    <div>
+      <p class="section-label">Our Approach</p>
+      <h2 class="section-title">Precision.<br><em>Results.</em><br>Excellence.</h2>
+      <p class="about-text" style="margin-top:2rem">We work with a select number of ambitious businesses, delivering bespoke growth strategies that generate measurable, lasting results. No fluff. No filler. Pure performance.</p>
+      <button class="btn-outline-gold" style="margin-top:2.5rem" onclick="showPage('pricing')">Explore Plans</button>
+    </div>
+    <div class="about-stats">
+      <div><div class="stat-num">200+</div><div class="stat-label">Global Clients</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">Currencies</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-label">Retention Rate</div></div>
+      <div><div class="stat-num">3×</div><div class="stat-label">Avg. ROI</div></div>
+    </div>
+  </div>
+
+  <section style="max-width:1100px;margin:0 auto">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Everything you need<br>to <em>dominate</em> your market</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:4rem">
+      <div style="border-top:1px solid var(--border);padding-top:2rem">
+        <div style="font-size:0.6rem;letter-spacing:3px;color:var(--gold);margin-bottom:1rem;text-transform:uppercase">01</div>
+        <h3 style="font-family:var(--font-serif);font-size:1.5rem;font-weight:300;margin-bottom:1rem">Digital Strategy</h3>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:2">Data-driven roadmaps built for sustainable exponential growth across every digital channel.</p>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:2rem">
+        <div style="font-size:0.6rem;letter-spacing:3px;color:var(--gold);margin-bottom:1rem;text-transform:uppercase">02</div>
+        <h3 style="font-family:var(--font-serif);font-size:1.5rem;font-weight:300;margin-bottom:1rem">Lead Generation</h3>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:2">High-quality pipeline generation that fills your calendar with qualified prospects ready to buy.</p>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:2rem">
+        <div style="font-size:0.6rem;letter-spacing:3px;color:var(--gold);margin-bottom:1rem;text-transform:uppercase">03</div>
+        <h3 style="font-family:var(--font-serif);font-size:1.5rem;font-weight:300;margin-bottom:1rem">Brand Elevation</h3>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:2">Position your brand as the undisputed authority in your niche with precision content and PR.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">GrowthLabs</div>
+    <div class="footer-copy">© 2025 GrowthLabs. All rights reserved.</div>
+    <div style="font-size:0.6rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase">aligrowthlabs@gmail.com</div>
+  </footer>
+</div>
+
+<!-- PRICING -->
+<div class="page" id="page-pricing">
+  <section style="padding-top:10rem;max-width:1200px;margin:0 auto">
+    <p class="section-label">Investment</p>
+    <h2 class="section-title">Choose your<br><em>growth trajectory</em></h2>
+    <p style="font-size:0.78rem;color:var(--muted);line-height:2;max-width:400px">Three tiers of partnership. One-time investment, lifetime results.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Ignite</div>
+        <div class="pricing-price">$299<span> one-time</span></div>
+        <p class="pricing-desc">The launchpad for businesses ready to ignite their digital presence and generate real traction.</p>
+        <ul class="pricing-features">
+          <li>Growth strategy audit</li>
+          <li>2 marketing campaigns</li>
+          <li>Monthly analytics report</li>
+          <li>Email support</li>
+          <li>50+ currency billing</li>
+        </ul>
+        <button class="btn-outline-gold" style="width:100%" onclick="selectPlan('Ignite',299)">Select Ignite</button>
+      </div>
+      <div class="pricing-card featured">
+        <span class="pricing-featured-badge">★ Most Popular</span>
+        <div class="pricing-tier">Dominate</div>
+        <div class="pricing-price">$599<span> one-time</span></div>
+        <p class="pricing-desc">For companies ready to dominate their niche with aggressive, multi-channel growth campaigns.</p>
+        <ul class="pricing-features">
+          <li>Everything in Ignite</li>
+          <li>5 marketing campaigns</li>
+          <li>Dedicated growth manager</li>
+          <li>Weekly strategy calls</li>
+          <li>Lead generation system</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn-gold" style="width:100%" onclick="selectPlan('Dominate',599)">Select Dominate</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Conquer</div>
+        <div class="pricing-price">$999<span> one-time</span></div>
+        <p class="pricing-desc">Full-scale partnership for established businesses ready to conquer global markets.</p>
+        <ul class="pricing-features">
+          <li>Everything in Dominate</li>
+          <li>Unlimited campaigns</li>
+          <li>C-suite growth advisory</li>
+          <li>Daily reporting dashboard</li>
+          <li>International expansion</li>
+          <li>White-glove onboarding</li>
+          <li>24/7 direct line access</li>
+        </ul>
+        <button class="btn-outline-gold" style="width:100%" onclick="selectPlan('Conquer',999)">Select Conquer</button>
+      </div>
+    </div>
+  </section>
+  <footer style="margin-top:4rem">
+    <div class="footer-logo">GrowthLabs</div>
+    <div class="footer-copy">© 2025 GrowthLabs. All rights reserved.</div>
+    <div style="font-size:0.6rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase">aligrowthlabs@gmail.com</div>
+  </footer>
+</div>
+
+<!-- CHECKOUT -->
+<div class="page" id="page-checkout">
+  <div class="checkout-wrap">
+    <div class="checkout-summary">
+      <p class="checkout-plan-badge">Your Selection</p>
+      <h2 class="checkout-plan-name" id="co-plan-name">Dominate</h2>
+      <div class="checkout-plan-price" id="co-plan-price-display">$599</div>
+
+      <label class="form-label" style="margin-top:0">Select Currency</label>
+      <div class="currency-select-wrap">
+        <select id="currency-select" class="form-input" onchange="changeCurrency()">
+          <option value="USD" data-symbol="$" data-rate="1">🇺🇸 USD — US Dollar</option>
+          <option value="EUR" data-symbol="€" data-rate="0.92">🇪🇺 EUR — Euro</option>
+          <option value="GBP" data-symbol="£" data-rate="0.79">🇬🇧 GBP — British Pound</option>
+          <option value="CAD" data-symbol="CA$" data-rate="1.36">🇨🇦 CAD — Canadian Dollar</option>
+          <option value="AUD" data-symbol="A$" data-rate="1.53">🇦🇺 AUD — Australian Dollar</option>
+          <option value="JPY" data-symbol="¥" data-rate="149">🇯🇵 JPY — Japanese Yen</option>
+          <option value="CHF" data-symbol="Fr" data-rate="0.89">🇨🇭 CHF — Swiss Franc</option>
+          <option value="SEK" data-symbol="kr" data-rate="10.4">🇸🇪 SEK — Swedish Krona</option>
+          <option value="NOK" data-symbol="kr" data-rate="10.6">🇳🇴 NOK — Norwegian Krone</option>
+          <option value="DKK" data-symbol="kr" data-rate="6.9">🇩🇰 DKK — Danish Krone</option>
+          <option value="NZD" data-symbol="NZ$" data-rate="1.63">🇳🇿 NZD — New Zealand Dollar</option>
+          <option value="SGD" data-symbol="S$" data-rate="1.34">🇸🇬 SGD — Singapore Dollar</option>
+          <option value="HKD" data-symbol="HK$" data-rate="7.82">🇭🇰 HKD — Hong Kong Dollar</option>
+          <option value="MXN" data-symbol="$" data-rate="17.1">🇲🇽 MXN — Mexican Peso</option>
+          <option value="BRL" data-symbol="R$" data-rate="4.97">🇧🇷 BRL — Brazilian Real</option>
+          <option value="INR" data-symbol="₹" data-rate="83.1">🇮🇳 INR — Indian Rupee</option>
+          <option value="ZAR" data-symbol="R" data-rate="18.6">🇿🇦 ZAR — South African Rand</option>
+          <option value="AED" data-symbol="د.إ" data-rate="3.67">🇦🇪 AED — UAE Dirham</option>
+          <option value="SAR" data-symbol="﷼" data-rate="3.75">🇸🇦 SAR — Saudi Riyal</option>
+          <option value="QAR" data-symbol="﷼" data-rate="3.64">🇶🇦 QAR — Qatari Riyal</option>
+          <option value="KWD" data-symbol="د.ك" data-rate="0.31">🇰🇼 KWD — Kuwaiti Dinar</option>
+          <option value="EGP" data-symbol="£" data-rate="30.9">🇪🇬 EGP — Egyptian Pound</option>
+          <option value="NGN" data-symbol="₦" data-rate="1480">🇳🇬 NGN — Nigerian Naira</option>
+          <option value="GHS" data-symbol="₵" data-rate="12.3">🇬🇭 GHS — Ghanaian Cedi</option>
+          <option value="KES" data-symbol="KSh" data-rate="129">🇰🇪 KES — Kenyan Shilling</option>
+          <option value="MYR" data-symbol="RM" data-rate="4.71">🇲🇾 MYR — Malaysian Ringgit</option>
+          <option value="IDR" data-symbol="Rp" data-rate="15600">🇮🇩 IDR — Indonesian Rupiah</option>
+          <option value="PHP" data-symbol="₱" data-rate="56.4">🇵🇭 PHP — Philippine Peso</option>
+          <option value="THB" data-symbol="฿" data-rate="35.1">🇹🇭 THB — Thai Baht</option>
+          <option value="TWD" data-symbol="NT$" data-rate="31.6">🇹🇼 TWD — Taiwan Dollar</option>
+          <option value="KRW" data-symbol="₩" data-rate="1325">🇰🇷 KRW — South Korean Won</option>
+          <option value="TRY" data-symbol="₺" data-rate="30.5">🇹🇷 TRY — Turkish Lira</option>
+          <option value="PLN" data-symbol="zł" data-rate="4.02">🇵🇱 PLN — Polish Zloty</option>
+          <option value="CZK" data-symbol="Kč" data-rate="22.7">🇨🇿 CZK — Czech Koruna</option>
+          <option value="HUF" data-symbol="Ft" data-rate="354">🇭🇺 HUF — Hungarian Forint</option>
+          <option value="ILS" data-symbol="₪" data-rate="3.7">🇮🇱 ILS — Israeli Shekel</option>
+          <option value="CLP" data-symbol="$" data-rate="895">🇨🇱 CLP — Chilean Peso</option>
+          <option value="COP" data-symbol="$" data-rate="3950">🇨🇴 COP — Colombian Peso</option>
+          <option value="PEN" data-symbol="S/." data-rate="3.71">🇵🇪 PEN — Peruvian Sol</option>
+          <option value="ARS" data-symbol="$" data-rate="350">🇦🇷 ARS — Argentine Peso</option>
+          <option value="MAD" data-symbol="MAD" data-rate="10.0">🇲🇦 MAD — Moroccan Dirham</option>
+          <option value="PKR" data-symbol="₨" data-rate="278">🇵🇰 PKR — Pakistani Rupee</option>
+          <option value="BDT" data-symbol="৳" data-rate="110">🇧🇩 BDT — Bangladeshi Taka</option>
+          <option value="VND" data-symbol="₫" data-rate="24300">🇻🇳 VND — Vietnamese Dong</option>
+          <option value="RON" data-symbol="lei" data-rate="4.58">🇷🇴 RON — Romanian Leu</option>
+          <option value="BGN" data-symbol="лв" data-rate="1.8">🇧🇬 BGN — Bulgarian Lev</option>
+          <option value="HRK" data-symbol="kn" data-rate="7.1">🇭🇷 HRK — Croatian Kuna</option>
+          <option value="ISK" data-symbol="kr" data-rate="137">🇮🇸 ISK — Icelandic Króna</option>
+          <option value="UYU" data-symbol="$U" data-rate="38.8">🇺🇾 UYU — Uruguayan Peso</option>
+          <option value="JOD" data-symbol="JD" data-rate="0.71">🇯🇴 JOD — Jordanian Dinar</option>
+          <option value="LKR" data-symbol="Rs" data-rate="316">🇱🇰 LKR — Sri Lankan Rupee</option>
+          <option value="NZD" data-symbol="NZ$" data-rate="1.63">🇳🇿 NZD — New Zealand Dollar</option>
+        </select>
+      </div>
+
+      <ul class="checkout-features" id="co-features" style="margin-top:1.5rem">
+        <li>Premium growth partnership</li>
+        <li>Dedicated growth manager</li>
+        <li>Multi-channel campaigns</li>
+        <li>Priority support access</li>
+      </ul>
+      <p style="font-size:0.65rem;color:var(--muted);margin-top:1.5rem;line-height:2">Secure payment via PayPal. Onboarding details sent within 24 hours of payment.</p>
+    </div>
+
+    <div class="checkout-form-section">
+      <p style="font-family:var(--font-serif);font-size:1.8rem;font-weight:300;margin-bottom:0.5rem">Complete<br><em style="color:var(--gold)">Your Order</em></p>
+      <p style="font-size:0.7rem;color:var(--muted);letter-spacing:1px;margin-bottom:0.5rem">Fill in your details so we can get started immediately.</p>
+
+      <div id="checkout-form">
+        <label class="form-label">Full Name *</label>
+        <input type="text" id="f-name" class="form-input" placeholder="Your full name">
+
+        <label class="form-label">Email Address *</label>
+        <input type="email" id="f-email" class="form-input" placeholder="your@email.com">
+
+        <label class="form-label">Business Name *</label>
+        <input type="text" id="f-business" class="form-input" placeholder="Your company name">
+
+        <label class="form-label">Website URL</label>
+        <input type="text" id="f-website" class="form-input" placeholder="https://yourwebsite.com">
+
+        <label class="form-label">Phone Number</label>
+        <input type="text" id="f-phone" class="form-input" placeholder="+1 (555) 000-0000">
+
+        <label class="form-label">Industry / Niche</label>
+        <input type="text" id="f-industry" class="form-input" placeholder="e.g. E-commerce, SaaS, Consulting">
+
+        <label class="form-label">What are your main growth goals?</label>
+        <textarea id="f-goals" class="form-input" placeholder="Tell us what you want to achieve..."></textarea>
+
+        <div style="margin-top:2rem;padding:1.25rem;background:rgba(201,169,110,0.05);border:1px solid var(--border)">
+          <p style="font-size:0.6rem;color:var(--muted);letter-spacing:1px;margin-bottom:1rem;text-transform:uppercase">Secure Checkout — Pay via PayPal</p>
+          <div id="paypal-button-container"></div>
+          <div id="paypal-loading" style="text-align:center;padding:1rem;font-size:0.75rem;color:var(--muted)">Loading payment options...</div>
+        </div>
+      </div>
+
+      <div id="checkout-success">
+        <h3>Welcome to GrowthLabs</h3>
+        <p>Your payment was successful. Our team will contact you at <strong id="success-email" style="color:var(--gold)"></strong> within 24 hours to begin your onboarding.</p>
+        <button class="btn-outline-gold" style="margin-top:2rem" onclick="showPage('home')">Return Home</button>
+      </div>
+    </div>
+  </div>
+  <footer style="margin-top:4rem">
+    <div class="footer-logo">GrowthLabs</div>
+    <div class="footer-copy">© 2025 GrowthLabs. All rights reserved.</div>
+    <div style="font-size:0.6rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase">aligrowthlabs@gmail.com</div>
+  </footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's build<br>something <em>extraordinary</em></h2>
+    <p style="font-size:0.8rem;color:var(--muted);line-height:2;margin-top:1rem">Ready to transform your business? Fill in the form below and we'll be in touch within 24 hours.</p>
+
+    <div id="contact-form" style="text-align:left;margin-top:3rem">
+      <label class="form-label">Full Name *</label>
+      <input type="text" id="c-name" class="form-input" style="background:transparent;border:none;border-bottom:1px solid var(--border);border-radius:0" placeholder="Your name">
+      <label class="form-label">Email Address *</label>
+      <input type="email" id="c-email" class="form-input" style="background:transparent;border:none;border-bottom:1px solid var(--border)" placeholder="your@email.com">
+      <label class="form-label">Business Name</label>
+      <input type="text" id="c-business" class="form-input" style="background:transparent;border:none;border-bottom:1px solid var(--border)" placeholder="Your company">
+      <label class="form-label">Message *</label>
+      <textarea id="c-msg" class="form-input" style="background:transparent;border:none;border-bottom:1px solid var(--border)" placeholder="Tell us about your business and goals..."></textarea>
+      <button class="btn-gold" style="margin-top:2rem;width:100%" onclick="submitContact()">Send Message</button>
+    </div>
+
+    <div id="contact-success" style="display:none;text-align:center;padding:3rem;border:1px solid var(--border);margin-top:2rem">
+      <p style="font-family:var(--font-serif);font-size:1.8rem;font-weight:300;color:var(--gold);margin-bottom:1rem">Message Received</p>
+      <p style="font-size:0.78rem;color:var(--muted);line-height:2">We'll be in touch within 24 hours. In the meantime, explore our packages.</p>
+      <button class="btn-outline-gold" style="margin-top:1.5rem" onclick="showPage('pricing')">View Pricing</button>
+    </div>
+
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="contact-info-label">Email</div>
+        <div class="contact-info-value">aligrowthlabs@gmail.com</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Response Time</div>
+        <div class="contact-info-value">Within 24 hours</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Availability</div>
+        <div class="contact-info-value">Mon – Fri, 9am – 6pm</div>
+      </div>
+    </div>
+  </div>
+  <footer style="margin-top:4rem">
+    <div class="footer-logo">GrowthLabs</div>
+    <div class="footer-copy">© 2025 GrowthLabs. All rights reserved.</div>
+    <div style="font-size:0.6rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase">aligrowthlabs@gmail.com</div>
+  </footer>
+</div>
+
+<script>
+// AUTO DETECT CURRENCY BY LOCATION
+async function detectCurrency(){
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    const countryCurrency = {
+      'US':'USD','GB':'GBP','DE':'EUR','FR':'EUR','IT':'EUR','ES':'EUR','NL':'EUR',
+      'BE':'EUR','AT':'EUR','PT':'EUR','IE':'EUR','FI':'EUR','GR':'EUR','CA':'CAD',
+      'AU':'AUD','JP':'JPY','CH':'CHF','SE':'SEK','NO':'NOK','DK':'DKK','NZ':'NZD',
+      'SG':'SGD','HK':'HKD','MX':'MXN','BR':'BRL','IN':'INR','ZA':'ZAR','AE':'AED',
+      'SA':'SAR','QA':'QAR','KW':'KWD','EG':'EGP','NG':'NGN','GH':'GHS','KE':'KES',
+      'MY':'MYR','ID':'IDR','PH':'PHP','TH':'THB','TW':'TWD','KR':'KRW','TR':'TRY',
+      'PL':'PLN','CZ':'CZK','HU':'HUF','IL':'ILS','CL':'CLP','CO':'COP','PE':'PEN',
+      'AR':'ARS','MA':'MAD','PK':'PKR','BD':'BDT','VN':'VND','RO':'RON','BG':'BGN',
+      'IS':'ISK','UY':'UYU','JO':'JOD','LK':'LKR'
+    };
+    const code = countryCurrency[data.country_code];
+    if(code){
+      const sel = document.getElementById('currency-select');
+      if(sel){
+        for(let i=0;i<sel.options.length;i++){
+          if(sel.options[i].value===code){
+            sel.selectedIndex=i;
+            const opt = sel.options[i];
+            currentCurrency = {
+              code: code,
+              symbol: opt.getAttribute('data-symbol'),
+              rate: parseFloat(opt.getAttribute('data-rate'))
+            };
+            break;
+          }
+        }
+      }
+    }
+  } catch(e){ /* fallback to USD */ }
+}
+
+// PAGE ROUTING
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='checkout' && !window.currencyDetected){
+    window.currencyDetected = true;
+    detectCurrency();
+  }
+}
+
+// PLAN DATA
+const planFeatures = {
+  'Ignite':['Growth strategy audit','2 marketing campaigns','Monthly analytics report','Email support','50+ currency billing'],
+  'Dominate':['Everything in Ignite','5 marketing campaigns','Dedicated growth manager','Weekly strategy calls','Lead generation system','Priority support'],
+  'Conquer':['Everything in Dominate','Unlimited campaigns','C-suite growth advisory','Daily reporting dashboard','International expansion','White-glove onboarding','24/7 direct line access']
+};
+
+let currentPlan = {name:'Ignite', basePrice:299};
+let currentCurrency = {code:'USD', symbol:'$', rate:1};
+
+function selectPlan(name, price){
+  currentPlan = {name, basePrice:price};
+  document.getElementById('co-plan-name').textContent = name;
+  const ul = document.getElementById('co-features');
+  ul.innerHTML = (planFeatures[name]||[]).map(f=>`<li>${f}</li>`).join('');
+  showPage('checkout');
+  updatePriceDisplay();
+  loadPayPal(currentCurrency.code);
+}
+
+function updatePriceDisplay(){
+  const converted = (currentPlan.basePrice * currentCurrency.rate).toFixed(2);
+  document.getElementById('co-plan-price-display').textContent = currentCurrency.symbol + converted;
+}
+
+function changeCurrency(){
+  const sel = document.getElementById('currency-select');
+  const opt = sel.options[sel.selectedIndex];
+  currentCurrency = {
+    code: sel.value,
+    symbol: opt.getAttribute('data-symbol'),
+    rate: parseFloat(opt.getAttribute('data-rate'))
+  };
+  updatePriceDisplay();
+  loadPayPal(sel.value);
+}
+
+function loadPayPal(currency){
+  const container = document.getElementById('paypal-button-container');
+  const loading = document.getElementById('paypal-loading');
+
+  // If already loaded with same currency, just render buttons
+  if(window.paypalCurrencyLoaded === currency && typeof paypal !== 'undefined'){
+    if(loading) loading.style.display = 'none';
+    renderPayPal();
+    return;
+  }
+
+  container.innerHTML = '';
+  if(loading) loading.style.display = 'block';
+
+  // Remove old script
+  const oldScript = document.getElementById('paypal-sdk');
+  if(oldScript) oldScript.remove();
+
+  const script = document.createElement('script');
+  script.id = 'paypal-sdk';
+  script.src = 'https://www.paypal.com/sdk/js?client-id=ASYnBbqcdOA-3ZH4GsTBzL5jyGyE3QDTzlItBvi9LigM40e6qs888kMb845-C-doWU6B5rk5udGNS3Dp&currency=' + currency + '&intent=capture&components=buttons&disable-funding=venmo,paylater';
+  script.onload = function(){
+    window.paypalCurrencyLoaded = currency;
+    if(loading) loading.style.display = 'none';
+    renderPayPal();
+  };
+  script.onerror = function(){
+    if(loading) loading.textContent = 'Failed to load PayPal. Please refresh and try again.';
+  };
+  document.head.appendChild(script);
+}
+
+function renderPayPal(){
+  if(typeof paypal === 'undefined') return;
+  const container = document.getElementById('paypal-button-container');
+  container.innerHTML = '';
+
+  paypal.Buttons({
+    style:{layout:'vertical',color:'gold',shape:'rect',label:'pay'},
+    fundingSource: undefined,
+    createOrder: function(data, actions){
+      const name = document.getElementById('f-name').value;
+      const email = document.getElementById('f-email').value;
+      const business = document.getElementById('f-business').value;
+      if(!name||!email||!business){
+        alert('Please fill in your Name, Email, and Business Name before paying.');
+        return false;
+      }
+      const amount = (currentPlan.basePrice * currentCurrency.rate).toFixed(2);
+      return actions.order.create({
+        purchase_units:[{
+          description:'GrowthLabs — '+currentPlan.name+' Plan',
+          amount:{currency_code:currentCurrency.code, value:amount},
+          custom_id: JSON.stringify({
+            name: name,
+            email: email,
+            business: business,
+            website: document.getElementById('f-website').value,
+            phone: document.getElementById('f-phone').value,
+            industry: document.getElementById('f-industry').value,
+            goals: document.getElementById('f-goals').value,
+            plan: currentPlan.name
+          })
+        }]
+      });
+    },
+    onApprove: function(data, actions){
+      return actions.order.capture().then(function(details){
+        document.getElementById('checkout-form').style.display = 'none';
+        document.getElementById('success-email').textContent = document.getElementById('f-email').value;
+        document.getElementById('checkout-success').style.display = 'block';
+      });
+    },
+    onError: function(err){
+      alert('Payment error. Please try again or contact aligrowthlabs@gmail.com');
+      console.error(err);
+    }
+  }).render('#paypal-button-container');
+}
+
+// CONTACT
+function submitContact(){
+  const name = document.getElementById('c-name').value;
+  const email = document.getElementById('c-email').value;
+  const msg = document.getElementById('c-msg').value;
+  if(!name||!email||!msg){alert('Please fill in all required fields.');return;}
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('contact-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
